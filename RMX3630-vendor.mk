@@ -1727,3 +1727,17 @@ PRODUCT_PACKAGES += \
     vendor_lib64_sc201cs_mipi_raw_changzheng_IdxMgr_so \
     vendor_lib64_sc820cs_mipi_raw_bluey_IdxMgr_so \
     vendor_lib64_mtkcam_libmtkcam_streaminfo_plugin-p1stt_so
+
+# Mali r38p1 upgrade
+PRODUCT_PACKAGES += \
+    arm.graphics-V3-ndk \
+    libarm_egl_properties_sysprop \
+    libarm_gralloc_properties_sysprop \
+    liblibarm_mali_config_sysprops \
+    gralloc.cam.xml \
+    gralloc.dpu.xml \
+    gralloc.dpu_aeu.xml \
+    gralloc.gpu.xml \
+    gralloc.vpu.xml \
+    mali_platform.config \
+    vendor_lib64_arm_graphics-V3-ndk_so

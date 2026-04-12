@@ -29226,36 +29226,6 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "thermal_core",
-    owner: "realme",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/thermal_core",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libutils",
-                "liblog",
-                "libifcutils_mtk",
-                "libmipc",
-                "libmtkproperty",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
     name: "volte_clientapi_ua",
     owner: "realme",
     target: {
@@ -31748,4 +31718,163 @@ install_symlink {
     soc_specific: true,
     installed_location: "lib64/mtkcam/libmtkcam_streaminfo_plugin-p1stt.so",
     symlink_target: "/vendor/lib64/mtkcam/mt6789/libmtkcam_streaminfo_plugin-p1stt.so",
+}
+
+// --- Mali r38p1 upgrade (ported from MillenniumOSS android_device_tecno_mt6789-common) ---
+
+cc_prebuilt_library_shared {
+    name: "arm.graphics-V3-ndk",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/arm.graphics-V3-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+
+install_symlink {
+    name: "vendor_lib64_arm_graphics-V3-ndk_so",
+    soc_specific: true,
+    installed_location: "lib64/arm.graphics-V3-ndk.so",
+    symlink_target: "/vendor/lib64/mt6789/arm.graphics-V3-ndk.so",
+}
+
+cc_prebuilt_library_shared {
+    name: "libarm_egl_properties_sysprop",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libarm_egl_properties_sysprop.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libarm_gralloc_properties_sysprop",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libarm_gralloc_properties_sysprop.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "liblibarm_mali_config_sysprops",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/liblibarm_mali_config_sysprops.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    prefer: true,
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "gralloc.cam.xml",
+    owner: "realme",
+    src: "proprietary/vendor/etc/gralloc/cam.xml",
+    filename_from_src: true,
+    sub_dir: "gralloc",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "gralloc.dpu.xml",
+    owner: "realme",
+    src: "proprietary/vendor/etc/gralloc/dpu.xml",
+    filename_from_src: true,
+    sub_dir: "gralloc",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "gralloc.dpu_aeu.xml",
+    owner: "realme",
+    src: "proprietary/vendor/etc/gralloc/dpu_aeu.xml",
+    filename_from_src: true,
+    sub_dir: "gralloc",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "gralloc.gpu.xml",
+    owner: "realme",
+    src: "proprietary/vendor/etc/gralloc/gpu.xml",
+    filename_from_src: true,
+    sub_dir: "gralloc",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "gralloc.vpu.xml",
+    owner: "realme",
+    src: "proprietary/vendor/etc/gralloc/vpu.xml",
+    filename_from_src: true,
+    sub_dir: "gralloc",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "mali_platform.config",
+    owner: "realme",
+    src: "proprietary/vendor/etc/mali_platform.config",
+    filename_from_src: true,
+    soc_specific: true,
 }
