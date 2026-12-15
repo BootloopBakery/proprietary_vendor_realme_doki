@@ -4,7 +4,7 @@
 
 soong_namespace {
     imports: [
-        "device/realme/RMX3630",
+        "device/realme/doki",
         "hardware/mediatek",
         "hardware/mediatek/libmtkperf_client",
         "hardware/mediatek/libion_mtk",
