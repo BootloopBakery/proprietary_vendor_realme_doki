@@ -1312,12 +1312,6 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.apuware.utils@2.0 \
     vendor.mediatek.hardware.apuware.xrp@1.0 \
     vendor.mediatek.hardware.apuware.xrp@2.0 \
-    fingerprint.goodix_G2.default \
-    fingerprint.goodix_G3.default \
-    fingerprint.goodix_G5.default \
-    fingerprint.goodix_G6.default \
-    fingerprint.goodix_G7.default \
-    sidefp_fingerprint.default \
     libCipCommon \
     libCipParamProcess \
     libCipParameter0 \
@@ -1332,17 +1326,11 @@ PRODUCT_PACKAGES += \
     libDeVIS \
     libEIS \
     libOGLManager \
-    libTeeClient \
     libaisal \
     libarcsoft_dualcam_bokeh_api \
     libarcsoft_videoautozoom \
     libc++_shared \
     libcvface_api \
-    libgf_hal_G2 \
-    libgf_hal_G3 \
-    libgf_hal_G5 \
-    libgf_hal_G6 \
-    libgf_hal_G7 \
     libhci_face_camera_api \
     libmpbase \
     liboemcrypto \
@@ -1411,8 +1399,7 @@ PRODUCT_PACKAGES += \
     volte_ua \
     wmt_launcher \
     wmt_loader \
-    vendor.oplus.hardware.biometrics.fingerprint@2.1-service \
-    init.oplus.fingerprints
+    vendor.oplus.hardware.biometrics.fingerprint@2.1-service
 
 PRODUCT_PACKAGES += \
     vendor_lib64_liboemcrypto_so \
