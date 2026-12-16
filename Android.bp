@@ -1071,7 +1071,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/mt6789/libdpframework.so",
+                "proprietary/vendor/lib64/libdpframework.so",
             ],
             shared_libs: [
                 "libaedv",
@@ -1095,6 +1095,157 @@ cc_prebuilt_library_shared {
                 "libutilscallstack",
                 "libpqhdrmetaparser",
                 "vendor.mediatek.hardware.pq_aidl-V7-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdpframework_cam",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libdpframework_cam.so",
+            ],
+            shared_libs: [
+                "libaiselector_cam",
+                "libdmabufheap",
+                "vendor.mediatek.hardware.mmagent@1.0",
+                "libhidlbase",
+                "libhidlmemory",
+                "vendor.mediatek.hardware.pq@2.0",
+                "libgralloc_extra",
+                "libpq_prot",
+                "libutils",
+                "libion",
+                "libcutils",
+                "liblog",
+                "libsync",
+                "libhardware",
+                "libnativewindow",
+                "libutilscallstack",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.mmagent@1.0",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq@2.0",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libpq_prot",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libpq_prot.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libaiselector_cam",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libaiselector_cam.so",
+            ],
+            shared_libs: [
+                "libpq_prot",
+                "liblog",
                 "libc++",
                 "libc",
                 "libm",
@@ -2570,7 +2721,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.nvram@1.1-impl",
+    name: "vendor.mediatek.hardware.nvram-impl",
     owner: "realme",
     strip: {
         none: true,
@@ -2578,20 +2729,18 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/hw/vendor.mediatek.hardware.nvram@1.1-impl.so",
+                "proprietary/vendor/lib64/hw/vendor.mediatek.hardware.nvram-impl.so",
             ],
             shared_libs: [
                 "libbase",
                 "libcutils",
                 "libhardware",
-                "libhidlbase",
-                "libhidltransport",
                 "liblog",
                 "libutils",
                 "libnvram",
                 "libfile_op",
-                "vendor.mediatek.hardware.nvram@1.0",
-                "vendor.mediatek.hardware.nvram@1.1",
+                "libbinder_ndk",
+                "vendor.mediatek.hardware.nvram-V1-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -11838,7 +11987,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_imgbuf",
                 "libmtkcam_modulehelper",
                 "libmtkcam_3rdparty.core",
-                "libdpframework",
+                "libdpframework_cam",
                 "libcam.utils.sensorprovider",
                 "libmpbase",
                 "libcustomer_cameradata",
@@ -11881,7 +12030,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_imgbuf",
                 "libmtkcam_modulehelper",
                 "libmtkcam_3rdparty.core",
-                "libdpframework",
+                "libdpframework_cam",
                 "libdip_drv",
                 "libdip_imem",
                 "libcam.feature_utils",
@@ -16938,7 +17087,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_imgbuf",
                 "libmtkcam_metadata",
                 "libmtkcam_metastore",
-                "libdpframework",
+                "libdpframework_cam",
                 "libcam.iopipe",
                 "libmtkcam_exif",
                 "libmtkcam_modulehelper",
@@ -17864,7 +18013,7 @@ cc_prebuilt_library_shared {
                 "libcamdrv_isp",
                 "libmtkcam_imem",
                 "libhardware",
-                "libdpframework",
+                "libdpframework_cam",
                 "libJpgEncPipe",
                 "libheichal",
                 "libmtkcam_ulog",
@@ -18880,7 +19029,6 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/mt6789/libdip_postproc.so",
             ],
             shared_libs: [
-                "libdpframework_shim",
                 "libutils",
                 "liblog",
                 "libcutils",
@@ -18889,7 +19037,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_diputils",
                 "libmtkcam_imem",
                 "libdip_drv",
-                "libdpframework",
+                "libdpframework_cam",
                 "libmtkcam_imgbuf",
                 "libdmabufheap",
                 "libmtkcam_stdutils",
@@ -18964,7 +19112,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_ulog",
                 "libmtkcam_stdutils",
                 "libcameracustom",
-                "libdpframework",
+                "libdpframework_cam",
                 "libcamera.customfd",
                 "libmtkcam_imgbuf",
                 "libmtkcam_fdvt",
@@ -19047,7 +19195,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_imgbuf",
                 "libnvram",
                 "libcameracustom",
-                "libdpframework",
+                "libdpframework_cam",
                 "libmtkcam_metadata",
                 "libmtkcam_metastore",
                 "libgralloc_extra",
@@ -19367,7 +19515,7 @@ cc_prebuilt_library_shared {
                 "libcamdrv_tuning_mgr",
                 "liblog",
                 "libcutils",
-                "libdpframework",
+                "libdpframework_cam",
                 "libutils",
                 "libcamdrv_isp",
                 "libmtkcam_imem",
@@ -19553,7 +19701,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_imgbuf",
                 "libmtkcam_ulog",
                 "libcam.iopipe",
-                "libdpframework",
+                "libdpframework_cam",
                 "libgralloc_extra",
                 "libcameracustom",
                 "libmtkcam_tuning_utils",
@@ -19627,7 +19775,7 @@ cc_prebuilt_library_shared {
                 "libJpgEncPipe",
                 "libmtkcam_exif",
                 "libsync",
-                "libdpframework",
+                "libdpframework_cam",
                 "libion",
                 "libion_mtk",
                 "libmtkcam_tuning_utils",
@@ -19676,7 +19824,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_ulog",
                 "libcam.iopipe",
                 "libmtkcam_rsc",
-                "libdpframework",
+                "libdpframework_cam",
                 "libgralloc_extra",
                 "libfeature.face",
                 "libcameracustom",
@@ -19745,7 +19893,7 @@ cc_prebuilt_library_shared {
                 "libcam.iopipe",
                 "libion",
                 "libion_mtk",
-                "libdpframework",
+                "libdpframework_cam",
                 "libc++",
                 "libc",
                 "libm",
@@ -19908,7 +20056,7 @@ cc_prebuilt_library_shared {
                 "libcam.iopipe",
                 "libmtkcam_mapping_mgr",
                 "libcameracustom",
-                "libdpframework",
+                "libdpframework_cam",
                 "libmtkcam.featurepipe.vsdof_util",
                 "libfeature.stereo.provider",
                 "liblpcnr",
@@ -19958,7 +20106,7 @@ cc_prebuilt_library_shared {
                 "libcam.iopipe",
                 "libmtkcam_mapping_mgr",
                 "libcameracustom",
-                "libdpframework",
+                "libdpframework_cam",
                 "libmtkcam.featurepipe.vsdof_util",
                 "libfeature.stereo.provider",
                 "libc++",
@@ -20414,7 +20562,7 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libcutils",
                 "liblog",
-                "libdpframework",
+                "libdpframework_cam",
                 "libion",
                 "libdmabufheap",
                 "libmtkcam_imem",
@@ -20658,7 +20806,7 @@ cc_prebuilt_library_shared {
                 "libcamalgo.fdft",
                 "libfeature.face",
                 "libcamalgo.fsc",
-                "libdpframework",
+                "libdpframework_cam",
                 "libmtkcam_tuning_utils",
                 "libmtkcam_scenariorecorder",
                 "libmtkcam_mapping_mgr",
@@ -20937,7 +21085,7 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libcutils",
                 "liblog",
-                "libdpframework",
+                "libdpframework_cam",
                 "libmtkcam_tuning_utils",
                 "libmtkcam_imgbuf",
                 "libmtkcam_imem",
@@ -21364,7 +21512,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_hwnode",
                 "libmtkcam_scenariorecorder",
                 "libcamalgo.fdft",
-                "libdpframework",
+                "libdpframework_cam",
                 "libcam.iopipe",
                 "libc++",
                 "libc",
@@ -22006,7 +22154,6 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/mt6789/libneuralnetworks_sl_driver_mtk_prebuilt.so",
             ],
             shared_libs: [
-                "libbase_shim",
                 "libcutils",
                 "liblog",
                 "libnativewindow",
@@ -22035,12 +22182,12 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/mt6789/libneuron_adapter_mgvi.so",
             ],
             shared_libs: [
-                "liblog",
                 "libnativewindow",
-                "libc++",
-                "libc",
                 "libm",
                 "libdl",
+                "libz",
+                "liblog",
+                "libc",
             ],
         },
     },
@@ -22065,6 +22212,110 @@ cc_prebuilt_library_shared {
                 "libm",
                 "libdl",
                 "libz",
+                "liblog",
+                "libc",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libneuron_runtime.6",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libneuron_runtime.6.so",
+            ],
+            shared_libs: [
+                "libm",
+                "libz",
+                "libdl",
+                "liblog",
+                "libc",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libneuron_runtime.7",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libneuron_runtime.7.so",
+            ],
+            shared_libs: [
+                "libm",
+                "libz",
+                "libdl",
+                "liblog",
+                "libc",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libneuron_runtime.8",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libneuron_runtime.8.so",
+            ],
+            shared_libs: [
+                "libm",
+                "libz",
+                "libdl",
+                "liblog",
+                "libc",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libneuron_runtime",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libneuron_runtime.so",
+            ],
+            shared_libs: [
+                "libm",
+                "libz",
+                "libdl",
                 "liblog",
                 "libc",
             ],
@@ -23833,7 +24084,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.nvram@1.0",
+    name: "vendor.mediatek.hardware.nvram-V1-ndk",
     owner: "realme",
     strip: {
         none: true,
@@ -23841,13 +24092,10 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.nvram@1.0.so",
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.nvram-V1-ndk.so",
             ],
             shared_libs: [
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
+                "libbinder_ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -23860,34 +24108,6 @@ cc_prebuilt_library_shared {
     soc_specific: true,
 }
 
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.nvram@1.1",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.nvram@1.1.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.nvram@1.0",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
 
 cc_prebuilt_library_shared {
     name: "vendor.mediatek.hardware.power@1.1",
@@ -26607,23 +26827,24 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "vendor.mediatek.hardware.nvram@1.1-service",
+    name: "vendor.mediatek.hardware.nvram-service",
     owner: "realme",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service",
+                "proprietary/vendor/bin/hw/vendor.mediatek.hardware.nvram-service",
             ],
             shared_libs: [
-                "libutils",
-                "libcutils",
-                "libhardware",
-                "libhidlbase",
-                "libhidltransport",
+                "libbase",
                 "libbinder",
-                "libnvram",
+                "libcutils",
+                "libfile_op",
+                "libhardware",
                 "liblog",
-                "vendor.mediatek.hardware.nvram@1.1",
+                "libnvram",
+                "libutils",
+                "libbinder_ndk",
+                "vendor.mediatek.hardware.nvram-V1-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -28589,10 +28810,24 @@ install_symlink {
 }
 
 install_symlink {
-    name: "vendor_lib64_libdpframework_so",
+    name: "vendor_lib64_libdpframework_cam_so",
     soc_specific: true,
-    installed_location: "lib64/libdpframework.so",
-    symlink_target: "/vendor/lib64/mt6789/libdpframework.so",
+    installed_location: "lib64/libdpframework_cam.so",
+    symlink_target: "/vendor/lib64/mt6789/libdpframework_cam.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libpq_prot_so",
+    soc_specific: true,
+    installed_location: "lib64/libpq_prot.so",
+    symlink_target: "/vendor/lib64/mt6789/libpq_prot.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libaiselector_cam_so",
+    soc_specific: true,
+    installed_location: "lib64/libaiselector_cam.so",
+    symlink_target: "/vendor/lib64/mt6789/libaiselector_cam.so",
 }
 
 install_symlink {
@@ -29174,6 +29409,34 @@ install_symlink {
     soc_specific: true,
     installed_location: "lib64/libneuron_runtime.5.so",
     symlink_target: "/vendor/lib64/mt6789/libneuron_runtime.5.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libneuron_runtime_6_so",
+    soc_specific: true,
+    installed_location: "lib64/libneuron_runtime.6.so",
+    symlink_target: "/vendor/lib64/mt6789/libneuron_runtime.6.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libneuron_runtime_7_so",
+    soc_specific: true,
+    installed_location: "lib64/libneuron_runtime.7.so",
+    symlink_target: "/vendor/lib64/mt6789/libneuron_runtime.7.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libneuron_runtime_8_so",
+    soc_specific: true,
+    installed_location: "lib64/libneuron_runtime.8.so",
+    symlink_target: "/vendor/lib64/mt6789/libneuron_runtime.8.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libneuron_runtime_so",
+    soc_specific: true,
+    installed_location: "lib64/libneuron_runtime.so",
+    symlink_target: "/vendor/lib64/mt6789/libneuron_runtime.so",
 }
 
 install_symlink {

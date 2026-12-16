@@ -336,7 +336,7 @@ PRODUCT_COPY_FILES += \
     vendor/realme/doki/proprietary/vendor/etc/init/tetheroffloadservice.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/tetheroffloadservice.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/trustonic.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/trustonic.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc \
-    vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc \
+    vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.nvram-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.nvram-service.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/volte_clientapi_ua.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/volte_clientapi_ua.rc \
     vendor/realme/doki/proprietary/vendor/etc/nnapi_powerhal.json:$(TARGET_COPY_OUT_VENDOR)/etc/nnapi_powerhal.json \
     vendor/realme/doki/proprietary/vendor/etc/slp_conf:$(TARGET_COPY_OUT_VENDOR)/etc/slp_conf \
@@ -449,6 +449,11 @@ PRODUCT_PACKAGES += \
     libwo \
     libaiselector \
     libdpframework \
+    libdpframework_cam \
+    vendor.mediatek.hardware.mmagent@1.0 \
+    vendor.mediatek.hardware.pq@2.0 \
+    libpq_prot \
+    libaiselector_cam \
     libmtk_drvb \
     vendor.mediatek.hardware.videotelephony@1.0_vendor \
     libHEVCdec_sa.ca7.android \
@@ -492,7 +497,7 @@ PRODUCT_PACKAGES += \
     sensors.mediatek.V2.0 \
     sound_trigger.primary.mt6789 \
     vendor.mediatek.hardware.keymaster_attestation@1.1-impl \
-    vendor.mediatek.hardware.nvram@1.1-impl \
+    vendor.mediatek.hardware.nvram-impl \
     vendor.oplus.hardware.cameraextension-V1-service-impl \
     vendor.oplus.hardware.sendextcamcmd-V1-service-impl \
     lbs_hidl_service-impl \
@@ -1171,6 +1176,10 @@ PRODUCT_PACKAGES += \
     libneuralnetworks_sl_driver_mtk_prebuilt \
     libneuron_adapter_mgvi \
     libneuron_runtime.5 \
+    libneuron_runtime.6 \
+    libneuron_runtime.7 \
+    libneuron_runtime.8 \
+    libneuron_runtime \
     libnir_neon_driver \
     libpq_cust_base \
     libpqparamparser \
@@ -1222,8 +1231,7 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.neuropilot.agent@1.0 \
     vendor.mediatek.hardware.neuropilot.agent@1.1 \
     vendor.mediatek.hardware.neuropilot.agent@1.2 \
-    vendor.mediatek.hardware.nvram@1.0 \
-    vendor.mediatek.hardware.nvram@1.1 \
+    vendor.mediatek.hardware.nvram-V1-ndk \
     vendor.mediatek.hardware.power@1.1 \
     vendor.mediatek.hardware.power@2.0 \
     vendor.oplus.hardware.appradioaidl-V1-ndk_platform \
@@ -1330,7 +1338,7 @@ PRODUCT_PACKAGES += \
     mtkfusionrild \
     tetheroffloadservice \
     vendor.mediatek.hardware.keymaster_attestation@1.1-service \
-    vendor.mediatek.hardware.nvram@1.1-service \
+    vendor.mediatek.hardware.nvram-service \
     vtservice_hidl \
     ipsec_mon \
     lbs_hidl_service \
@@ -1540,7 +1548,9 @@ PRODUCT_PACKAGES += \
     vendor_lib64_libdip_drv_so \
     vendor_lib64_libdip_imem_so \
     vendor_lib64_libdip_postproc_so \
-    vendor_lib64_libdpframework_so \
+    vendor_lib64_libdpframework_cam_so \
+    vendor_lib64_libpq_prot_so \
+    vendor_lib64_libaiselector_cam_so \
     vendor_lib64_libeffecthal_base_so \
     vendor_lib64_libfeature_face_so \
     vendor_lib64_libfeature_stereo_provider_so \
@@ -1624,6 +1634,10 @@ PRODUCT_PACKAGES += \
     vendor_lib64_libneuralnetworks_sl_driver_mtk_prebuilt_so \
     vendor_lib64_libneuron_adapter_mgvi_so \
     vendor_lib64_libneuron_runtime_5_so \
+    vendor_lib64_libneuron_runtime_6_so \
+    vendor_lib64_libneuron_runtime_7_so \
+    vendor_lib64_libneuron_runtime_8_so \
+    vendor_lib64_libneuron_runtime_so \
     vendor_lib64_libnir_neon_driver_so \
     vendor_lib64_libpq_cust_base_so \
     vendor_lib64_libpqparamparser_so \
