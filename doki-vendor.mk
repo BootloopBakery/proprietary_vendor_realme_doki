@@ -1420,14 +1420,8 @@ PRODUCT_PACKAGES += \
     vendor_bin_dumpfaultd_mt6789 \
     vendor_bin_jpegtool \
     vendor_bin_v3avpud \
-    vendor_lib_egl_libGLES_mali_so \
-    vendor_lib_hw_gralloc_common_so \
-    vendor_lib_hw_vulkan_mali_so \
     vendor_lib_arm_graphics-V1-ndk_platform_so \
-    vendor_lib_libaiselector_so \
-    vendor_lib_libdpframework_so \
     vendor_lib_libmtk_drvb_so \
-    vendor_lib_libpq_prot_so \
     vendor_lib_libvcodec_utility_so \
     vendor_lib_libvcodec_utility_v3a_so \
     vendor_lib_libvcodecdrv_so \
