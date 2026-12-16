@@ -26651,21 +26651,12 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/hw/tetheroffloadservice",
             ],
             shared_libs: [
-                "libhwbinder",
-                "libhidlbase",
-                "libhidltransport",
-                "liblog",
-                "libforkexecwrap",
-                "libcutils",
+                "android.hardware.tetheroffload-V1-ndk",
                 "libbase",
+                "libbinder_ndk",
+                "libcutils",
                 "libutils",
-                "libnetutils",
-                "libhardware_legacy",
-                "libhardware",
-                "android.hardware.tetheroffload.config@1.0",
-                "android.hardware.tetheroffload.control@1.0",
-                "android.hardware.tetheroffload.control@1.1",
-                "vendor.mediatek.hardware.netdagent@1.0",
+                "liblog",
                 "libc++",
                 "libc",
                 "libm",
@@ -27008,13 +26999,14 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/netdagent",
             ],
             shared_libs: [
+                "libbase",
                 "libcutils",
                 "liblog",
                 "libforkexecwrap",
                 "libutils",
-                "libhidlbase",
                 "libifcutils_mtk",
-                "vendor.mediatek.hardware.netdagent@1.0",
+                "libbinder_ndk",
+                "vendor.mediatek.hardware.netdagent-V1-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -31051,4 +31043,29 @@ prebuilt_apex {
 	filename: "com.google.android.widevine.nonupdatable.apex",
 	prefer: true,
 	soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.netdagent-V1-ndk",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.netdagent-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
 }

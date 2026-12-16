@@ -1343,6 +1343,7 @@ PRODUCT_PACKAGES += \
     dumpfaultd.mt6789 \
     jpegtool \
     mtk_agpsd \
+    vendor.mediatek.hardware.netdagent-V1-ndk \
     netdagent \
     nvram_daemon \
     rcs_volte_stack \
