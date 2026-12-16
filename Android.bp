@@ -170,26 +170,29 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/egl/mt6789/libGLES_mali.so",
             ],
             shared_libs: [
+                "android.hardware.graphics.allocator-V2-ndk",
+                "libbinder_ndk",
+                "liblog",
+                "libbase",
                 "libnativewindow",
                 "libutils",
-                "liblog",
-                "libdmabufheap",
-                "libion",
-                "libged",
-                "libgpu_aux",
-                "libgpud",
-                "libgralloc_extra",
-                "libladder",
-                "libgralloc_metadata",
-                "libgralloctypes_mtk",
-                "libcutils",
-                "libbase",
-                "libz",
-                "arm.graphics-V1-ndk_platform",
                 "android.hardware.graphics.mapper@4.0",
                 "libgralloctypes",
                 "libhidlbase",
+                "libgpu_aux",
+                "libion",
+                "libged",
+                "libgpud",
+                "libgralloc_extra",
+                "libgralloc_metadata",
+                "libgralloctypes_mtk",
+                "libcutils",
+                "libutilscallstack",
+                "libmtk_mali_user",
+                "vendor.mediatek.hardware.graphics-V1-ndk",
                 "libhardware",
+                "libdmabufheap",
+                "libz",
                 "libc++",
                 "libc",
                 "libm",
@@ -199,46 +202,6 @@ cc_prebuilt_library_shared {
     },
     compile_multilib: "64",
     relative_install_path: "egl/mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "gralloc.common",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/hw/mt6789/gralloc.common.so",
-            ],
-            shared_libs: [
-                "libhardware",
-                "liblog",
-                "libcutils",
-                "libion",
-                "libdmabufheap",
-                "libsync",
-                "libutils",
-                "libdrm",
-                "libGLESv1_CM",
-                "libnativewindow",
-                "libgralloc_metadata",
-                "libged",
-                "libgralloc_extra",
-                "libion_mtk",
-                "libgpud",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    relative_install_path: "hw/mt6789",
     prefer: true,
     soc_specific: true,
 }
@@ -463,6 +426,8 @@ cc_prebuilt_library_shared {
                 "libsync",
                 "libgpud",
                 "libhidlbase",
+                "libbase",
+                "libbinder_ndk",
                 "libgralloctypes",
                 "android.hardware.graphics.common@1.0",
                 "android.hardware.graphics.common@1.1",
@@ -471,7 +436,7 @@ cc_prebuilt_library_shared {
                 "android.hardware.graphics.mapper@2.1",
                 "android.hardware.graphics.mapper@3.0",
                 "android.hardware.graphics.mapper@4.0",
-                "vendor.mediatek.hardware.mms@1.5",
+                "vendor.mediatek.hardware.mms-V1-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -498,6 +463,7 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libcutils",
                 "libutils",
+                "libutilscallstack",
                 "liblog",
                 "libsync",
                 "libhardware",
@@ -505,12 +471,7 @@ cc_prebuilt_library_shared {
                 "libgralloc_extra",
                 "libhidlbase",
                 "libgralloctypes",
-                "android.hardware.graphics.common@1.1",
-                "android.hardware.graphics.common@1.2",
-                "android.hardware.graphics.mapper@2.0",
-                "android.hardware.graphics.mapper@2.1",
-                "android.hardware.graphics.mapper@3.0",
-                "android.hardware.graphics.mapper@4.0",
+                "android.hardware.graphics.allocator-V2-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -519,10 +480,10 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "64",
+    check_elf_files: false,
     prefer: true,
     soc_specific: true,
 }
-
 cc_prebuilt_library_shared {
     name: "libgralloc_extra",
     owner: "realme",
@@ -1073,44 +1034,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "arm.graphics-V1-ndk_platform",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/mt6789/arm.graphics-V1-ndk_platform.so",
-            ],
-            shared_libs: [
-                "libbinder_ndk",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/mt6789/arm.graphics-V1-ndk_platform.so",
-            ],
-            shared_libs: [
-                "libbinder_ndk",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    relative_install_path: "mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libaiselector",
     owner: "realme",
     strip: {
@@ -1122,8 +1045,10 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/mt6789/libaiselector.so",
             ],
             shared_libs: [
-                "libpq_prot",
+                "libpq_sec",
                 "liblog",
+                "libcutils",
+                "libutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -1149,14 +1074,17 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/mt6789/libdpframework.so",
             ],
             shared_libs: [
+                "libaedv",
                 "libaiselector",
                 "libdmabufheap",
-                "vendor.mediatek.hardware.mmagent@1.0",
+                "vendor.mediatek.hardware.mmagent-V1-ndk",
+                "libpqsharememory",
+                "libpqtuning",
                 "libhidlbase",
                 "libhidlmemory",
-                "vendor.mediatek.hardware.pq@2.0",
+                "libbinder_ndk",
                 "libgralloc_extra",
-                "libpq_prot",
+                "libpq_sec",
                 "libutils",
                 "libion",
                 "libcutils",
@@ -1165,6 +1093,8 @@ cc_prebuilt_library_shared {
                 "libhardware",
                 "libnativewindow",
                 "libutilscallstack",
+                "libpqhdrmetaparser",
+                "vendor.mediatek.hardware.pq_aidl-V7-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -1204,10 +1134,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/mt6789/libmtk_drvb.so",
             ],
             shared_libs: [
-                "libcutils",
-                "libutils",
                 "liblog",
-                "libc++",
                 "libc",
                 "libm",
                 "libdl",
@@ -1216,273 +1143,6 @@ cc_prebuilt_library_shared {
     },
     compile_multilib: "both",
     relative_install_path: "mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libpq_prot",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/mt6789/libpq_prot.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libutils",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    relative_install_path: "mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.mmagent@1.0",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.mms@1.0",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mms@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.mms@1.1",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mms@1.1.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.mms@1.0",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.mms@1.2",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mms@1.2.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.mms@1.0",
-                "vendor.mediatek.hardware.mms@1.1",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.mms@1.3",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mms@1.3.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.mms@1.0",
-                "vendor.mediatek.hardware.mms@1.1",
-                "vendor.mediatek.hardware.mms@1.2",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.mms@1.4",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mms@1.4.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.mms@1.0",
-                "vendor.mediatek.hardware.mms@1.1",
-                "vendor.mediatek.hardware.mms@1.2",
-                "vendor.mediatek.hardware.mms@1.3",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.mms@1.5",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mms@1.5.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.mms@1.0",
-                "vendor.mediatek.hardware.mms@1.1",
-                "vendor.mediatek.hardware.mms@1.2",
-                "vendor.mediatek.hardware.mms@1.3",
-                "vendor.mediatek.hardware.mms@1.4",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.0",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
     prefer: true,
     soc_specific: true,
 }
@@ -2008,37 +1668,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libvcodec_utility_v3a",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/mt6789/libvcodec_utility_v3a.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libbwc",
-                "liblog",
-                "libion",
-                "libion_mtk",
-                "libmtk_drvb",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "32",
-    relative_install_path: "mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libvcodecdrv",
     owner: "realme",
     strip: {
@@ -2056,68 +1685,6 @@ cc_prebuilt_library_shared {
                 "libvcodec_utility_plat.mt6789",
                 "libvcodec_oal",
                 "libmtk_drvb",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "32",
-    relative_install_path: "mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libvcodecdrv_v3a",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/mt6789/libvcodecdrv_v3a.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libvcodec_utility_v3a",
-                "libvcodec_oal",
-                "libmtk_drvb",
-                "libion",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "32",
-    relative_install_path: "mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libvpudv3a_vcodec",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/mt6789/libvpudv3a_vcodec.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libvcodecdrv_v3a",
-                "libvcodec_utility_v3a",
-                "liblog",
-                "libion",
-                "libion_mtk",
                 "libc++",
                 "libc",
                 "libm",
@@ -2475,55 +2042,40 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/hw/hwcomposer.mtk_common.so",
             ],
             shared_libs: [
-                "libprocessgroup_shim",
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libsync",
-                "libdpframework",
-                "libhardware",
-                "libgralloc_extra",
-                "libbinder",
-                "libpower",
-                "libhidlbase",
-                "libhwbinder",
-                "libhidltransport",
-                "libprocessgroup",
-                "libbase",
-                "libnativewindow",
-                "libladder",
                 "android.hardware.graphics.mapper@2.0",
                 "android.hardware.graphics.mapper@2.1",
                 "android.hardware.graphics.mapper@4.0",
-                "vendor.mediatek.hardware.composer_ext@1.0",
-                "libcomposer_ext",
-                "libgralloctypes",
-                "libpqparamparser",
-                "libmml",
-                "libdmabufheap",
-                "libxml2",
+                "android.hardware.graphics.common@1.0",
+                "android.hardware.graphics.common@1.1",
+                "android.hardware.graphics.common@1.2",
+                "android.hardware.graphics.allocator@4.0",
+                "android.hardware.graphics.allocator-V2-ndk",
+                "android.hardware.graphics.composer3-V4-ndk",
                 "libaedv",
                 "libdrm",
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libsync",
+                "libhardware",
+                "libladder",
+                "libcomposer_ext",
+                "libdmabufheap",
+                "libtinyxml2",
+                "libdpframework",
                 "libged",
-                "libpq_prot",
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "vendor.mediatek.hardware.pq@2.8",
-                "vendor.mediatek.hardware.pq@2.9",
-                "vendor.mediatek.hardware.pq@2.10",
-                "vendor.mediatek.hardware.pq@2.11",
-                "vendor.mediatek.hardware.pq@2.12",
-                "vendor.mediatek.hardware.pq@2.13",
-                "vendor.mediatek.hardware.pq@2.14",
-                "android.hidl.allocator@1.0",
-                "android.hidl.memory@1.0",
-                "libhidlmemory",
+                "libgralloc_extra",
+                "libgralloctypes",
+                "libgrallocusage",
+                "libhidlbase",
+                "libvndksupport",
+                "libpqparamparser",
+                "libsilkybrightnesscore",
+                "libbinder_ndk",
+                "libnativewindow",
+                "libprocessgroup",
+                "libpqhdrmetaparser",
+                "vendor.mediatek.hardware.pq_aidl-V7-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -2533,10 +2085,10 @@ cc_prebuilt_library_shared {
     },
     compile_multilib: "64",
     relative_install_path: "hw",
+    check_elf_files: false,
     prefer: true,
     soc_specific: true,
 }
-
 cc_prebuilt_library_shared {
     name: "kmsetkey.trustonic",
     owner: "realme",
@@ -2663,98 +2215,6 @@ cc_prebuilt_library_shared {
                 "libmtkcam_diputils",
                 "libmtkcam_metastore",
                 "libmtkcam_hwutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    relative_install_path: "hw/mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "android.hardware.graphics.allocator@4.0-impl-mediatek",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/hw/mt6789/android.hardware.graphics.allocator@4.0-impl-mediatek.so",
-            ],
-            shared_libs: [
-                "android.hardware.graphics.common@1.2",
-                "libgralloc_extra",
-                "libgralloc_metadata",
-                "libgralloctypes_mtk",
-                "libged",
-                "libgpud",
-                "libutilscallstack",
-                "libhardware",
-                "liblog",
-                "libbase",
-                "libcutils",
-                "libdmabufheap",
-                "libion",
-                "libsync",
-                "libutils",
-                "libnativewindow",
-                "libhidlbase",
-                "libgralloctypes",
-                "libdrm",
-                "android.hardware.graphics.allocator@4.0",
-                "android.hardware.graphics.mapper@4.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    relative_install_path: "hw/mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "android.hardware.graphics.mapper@4.0-impl-mediatek",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/hw/mt6789/android.hardware.graphics.mapper@4.0-impl-mediatek.so",
-            ],
-            shared_libs: [
-                "android.hardware.graphics.common@1.2",
-                "libgralloc_extra",
-                "libgralloc_metadata",
-                "libgralloctypes_mtk",
-                "libged",
-                "libgpud",
-                "libutilscallstack",
-                "libhardware",
-                "liblog",
-                "libbase",
-                "libcutils",
-                "libdmabufheap",
-                "libion",
-                "libsync",
-                "libutils",
-                "libnativewindow",
-                "libhidlbase",
-                "libgralloctypes",
-                "libdrm",
-                "arm.graphics-V1-ndk_platform",
-                "android.hardware.graphics.mapper@4.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -3010,70 +2470,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.15-impl",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/hw/mt6789/vendor.mediatek.hardware.pq@2.15-impl.so",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "libhardware",
-                "android.frameworks.sensorservice@1.0",
-                "android.hardware.sensors@1.0",
-                "android.hardware.sensors@1.0-convert-shared",
-                "liblog",
-                "libutils-v32",
-                "libcutils",
-                "libpq_prot",
-                "libhidlmemory",
-                "libtinyxml2-v34",
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "vendor.mediatek.hardware.pq@2.8",
-                "vendor.mediatek.hardware.pq@2.9",
-                "vendor.mediatek.hardware.pq@2.10",
-                "vendor.mediatek.hardware.pq@2.11",
-                "vendor.mediatek.hardware.pq@2.12",
-                "vendor.mediatek.hardware.pq@2.13",
-                "vendor.mediatek.hardware.pq@2.14",
-                "vendor.mediatek.hardware.pq@2.15",
-                "android.hidl.allocator@1.0",
-                "android.hidl.memory@1.0",
-                "libdrm",
-                "libaalservice",
-                "libpqframework",
-                "libsync",
-                "vendor.mediatek.hardware.mmagent@1.0",
-                "vendor.mediatek.hardware.mmagent@1.1",
-                "libdmabufheap",
-                "libaiselector",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    relative_install_path: "hw/mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "sensors.mediatek.V2.0",
     owner: "realme",
     strip: {
@@ -3160,51 +2556,6 @@ cc_prebuilt_library_shared {
                 "libhardware",
                 "vendor.mediatek.hardware.keymaster_attestation@1.0",
                 "vendor.mediatek.hardware.keymaster_attestation@1.1",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    relative_install_path: "hw",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.mms@1.6-impl",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libion",
-                "libion_mtk",
-                "libhardware",
-                "libdpframework",
-                "libgralloc_extra",
-                "libsync",
-                "vendor.mediatek.hardware.mms@1.0",
-                "vendor.mediatek.hardware.mms@1.1",
-                "vendor.mediatek.hardware.mms@1.2",
-                "vendor.mediatek.hardware.mms@1.3",
-                "vendor.mediatek.hardware.mms@1.4",
-                "vendor.mediatek.hardware.mms@1.5",
-                "vendor.mediatek.hardware.mms@1.6",
-                "libJpgEncPipe",
                 "libc++",
                 "libc",
                 "libm",
@@ -9549,32 +8900,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libaal_mtk",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libaal_mtk.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libalsautils-v32",
     owner: "realme",
     strip: {
@@ -10901,7 +10226,7 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "liblog",
                 "libsfplugin_ccodec_utils",
-                "libstagefright_foundation-v33",
+                "libstagefright_foundation",
                 "libbase",
                 "libcodec2",
                 "libcodec2_vndk",
@@ -10909,6 +10234,7 @@ cc_prebuilt_library_shared {
                 "libion",
                 "libion_mtk",
                 "libdmabufheap",
+                "libexpat",
                 "libc++",
                 "libc",
                 "libm",
@@ -10933,21 +10259,31 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcodec2_mtk_vdec.so",
             ],
             shared_libs: [
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "android.hardware.media.c2-V1-ndk",
+                "libbinder_ndk",
+                "libcodec2_aidl",
                 "libformatter_mtk",
                 "libdpframework",
                 "android.hardware.graphics.bufferqueue@2.0",
+                "android.hardware.media.bufferpool2-V2-ndk",
                 "libui",
                 "libgralloc_extra",
                 "libexpat",
                 "libsync",
-                "libhidlbase",
                 "libhwbinder",
                 "libged",
+                "libfmq",
+                "libstagefright_aidl_bufferpool2",
+                "libcodec2_fsr",
+                "libpqparamparser",
+                "libcodec2_hal_common",
                 "libcodec2_soft_common",
                 "libcutils",
                 "liblog",
                 "libsfplugin_ccodec_utils",
-                "libstagefright_foundation-v33",
+                "libstagefright_foundation",
                 "libbase",
                 "libcodec2",
                 "libcodec2_vndk",
@@ -10957,9 +10293,9 @@ cc_prebuilt_library_shared {
                 "libion_mtk",
                 "libcodec2_mtk_c2store",
                 "libcodec2_vpp_qt_plugin",
+                "libcodec2_vpp_mi_plugin",
                 "libcodec2_vpp_rs_plugin",
-                "libbinder_ndk",
-                "vendor.oplus.hardware.performance-V1-ndk_platform",
+                "libcodec2_vpp_dv_plugin",
                 "libc++",
                 "libc",
                 "libm",
@@ -10984,21 +10320,31 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcodec2_mtk_venc.so",
             ],
             shared_libs: [
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "android.hardware.media.c2-V1-ndk",
+                "libbinder_ndk",
+                "libcodec2_aidl",
                 "libformatter_mtk",
                 "libdpframework",
                 "android.hardware.graphics.bufferqueue@2.0",
+                "android.hardware.media.bufferpool2-V2-ndk",
                 "libui",
                 "libgralloc_extra",
                 "libexpat",
                 "libsync",
-                "libhidlbase",
                 "libhwbinder",
                 "libged",
+                "libfmq",
+                "libstagefright_aidl_bufferpool2",
+                "libcodec2_fsr",
+                "libpqparamparser",
+                "libcodec2_hal_common",
                 "libcodec2_soft_common",
                 "libcutils",
                 "liblog",
                 "libsfplugin_ccodec_utils",
-                "libstagefright_foundation-v33",
+                "libstagefright_foundation",
                 "libbase",
                 "libcodec2",
                 "libcodec2_vndk",
@@ -11007,8 +10353,9 @@ cc_prebuilt_library_shared {
                 "libdmabufheap",
                 "libion_mtk",
                 "libcodec2_mtk_c2store",
-                "libbinder_ndk",
-                "vendor.oplus.hardware.performance-V1-ndk_platform",
+                "libcodec2_vpp_fa_plugin",
+                "libcodec2_vpp_ft_plugin",
+                "libcodec2_vpp_roi_plugin",
                 "libc++",
                 "libc",
                 "libm",
@@ -11035,9 +10382,11 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libcodec2_soft_common",
                 "libsfplugin_ccodec_utils",
-                "libstagefright_foundation-v33",
+                "libstagefright_foundation",
                 "libcodec2",
                 "libcodec2_vndk",
+                "libgralloc_extra",
+                "libdmabufheap",
                 "liblog",
                 "libbase",
                 "libutils",
@@ -11068,9 +10417,11 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libcodec2_soft_common",
                 "libsfplugin_ccodec_utils",
-                "libstagefright_foundation-v33",
+                "libstagefright_foundation",
                 "libcodec2",
                 "libcodec2_vndk",
+                "libgralloc_extra",
+                "libdmabufheap",
                 "liblog",
                 "libbase",
                 "libutils",
@@ -11104,6 +10455,9 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libcutils",
                 "vendor.mediatek.hardware.composer_ext@1.0",
+                "vendor.mediatek.hardware.composer_ext-V1-ndk",
+                "libbinder_ndk",
+                "libbinder",
                 "libc++",
                 "libc",
                 "libm",
@@ -11404,38 +10758,6 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libcutils",
                 "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libformatter_mtk",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libformatter_mtk.so",
-            ],
-            shared_libs: [
-                "libion_mtk",
-                "libdmabufheap",
-                "libutils",
-                "libion",
-                "libcutils",
-                "liblog",
-                "libsync",
-                "libutilscallstack",
                 "libc++",
                 "libc",
                 "libm",
@@ -12245,7 +11567,6 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libdmabufheap",
-                "libneuron_runtime.5",
                 "libc++",
                 "libc",
                 "libm",
@@ -17238,45 +16559,9 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/mt6789/libaal_cust_func.so",
             ],
             shared_libs: [
-                "libaal_mtk",
+                "libaal_sec",
                 "libcutils",
                 "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    relative_install_path: "mt6789",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libaalservice",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/mt6789/libaalservice.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libaal_mtk",
-                "libhardware",
-                "libhidlbase",
-                "libgralloc_extra",
-                "android.frameworks.sensorservice@1.0",
-                "android.hardware.sensors@1.0",
-                "android.hardware.sensors@1.0-convert-shared",
-                "libdrm",
                 "libc++",
                 "libc",
                 "libm",
@@ -19595,6 +18880,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/mt6789/libdip_postproc.so",
             ],
             shared_libs: [
+                "libdpframework_shim",
                 "libutils",
                 "liblog",
                 "libcutils",
@@ -21285,6 +20571,12 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/mt6789/libmtkcam_grallocutils.so",
             ],
             shared_libs: [
+                "android.hardware.graphics.allocator-V2-ndk",
+                "android.hardware.graphics.allocator@2.0",
+                "android.hardware.graphics.allocator@4.0",
+                "android.hardware.graphics.mapper@2.0",
+                "android.hardware.graphics.mapper@4.0",
+                "android.hardware.graphics.common@1.2",
                 "libgralloc_extra",
                 "liblog",
                 "libutils",
@@ -21295,12 +20587,9 @@ cc_prebuilt_library_shared {
                 "libmtkcam_ulog",
                 "libhidlbase",
                 "libhardware",
-                "android.hardware.graphics.allocator@2.0",
-                "android.hardware.graphics.allocator@4.0",
-                "android.hardware.graphics.mapper@2.0",
-                "android.hardware.graphics.mapper@4.0",
-                "android.hardware.graphics.common@1.2",
                 "libgralloctypes",
+                "libbinder_ndk",
+                "libvndksupport",
                 "libc++",
                 "libc",
                 "libm",
@@ -21310,10 +20599,10 @@ cc_prebuilt_library_shared {
     },
     compile_multilib: "64",
     relative_install_path: "mt6789",
+    check_elf_files: false,
     prefer: true,
     soc_specific: true,
 }
-
 cc_prebuilt_library_shared {
     name: "libmtkcam_hwnode",
     owner: "realme",
@@ -22826,9 +22115,10 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "liblog",
-                "libdl",
+                "libc++",
                 "libc",
                 "libm",
+                "libdl",
             ],
         },
     },
@@ -22854,12 +22144,17 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "liblog",
                 "libhardware",
-                "libhidlbase",
                 "libgralloc_extra",
-                "libhidlmemory",
-                "vendor.mediatek.hardware.pq@2.15",
+                "vendor.mediatek.hardware.mmlpq-V3-ndk",
                 "libmml",
                 "libdmabufheap",
+                "libpqhdrmetaparser",
+                "libpqsharememory",
+                "libbase",
+                "libbinder",
+                "libbinder_ndk",
+                "libpqxmlflagparser",
+                "libsdrparser",
                 "libc++",
                 "libc",
                 "libm",
@@ -24451,69 +23746,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.mmagent@1.1",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.mmagent@1.0",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.mms@1.6",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mms@1.6.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.mms@1.0",
-                "vendor.mediatek.hardware.mms@1.1",
-                "vendor.mediatek.hardware.mms@1.2",
-                "vendor.mediatek.hardware.mms@1.3",
-                "vendor.mediatek.hardware.mms@1.4",
-                "vendor.mediatek.hardware.mms@1.5",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "vendor.mediatek.hardware.neuropilot.agent@1.0",
     owner: "realme",
     strip: {
@@ -24701,546 +23933,6 @@ cc_prebuilt_library_shared {
                 "android.hardware.power@1.0",
                 "android.hardware.power@1.1",
                 "android.hardware.power@1.2",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.1",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.1.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.10",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.10.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "vendor.mediatek.hardware.pq@2.8",
-                "vendor.mediatek.hardware.pq@2.9",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.11",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.11.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.10",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "vendor.mediatek.hardware.pq@2.8",
-                "vendor.mediatek.hardware.pq@2.9",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.12",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.12.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.10",
-                "vendor.mediatek.hardware.pq@2.11",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "vendor.mediatek.hardware.pq@2.8",
-                "vendor.mediatek.hardware.pq@2.9",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.13",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.13.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.10",
-                "vendor.mediatek.hardware.pq@2.11",
-                "vendor.mediatek.hardware.pq@2.12",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "vendor.mediatek.hardware.pq@2.8",
-                "vendor.mediatek.hardware.pq@2.9",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.14",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.14.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.10",
-                "vendor.mediatek.hardware.pq@2.11",
-                "vendor.mediatek.hardware.pq@2.12",
-                "vendor.mediatek.hardware.pq@2.13",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "vendor.mediatek.hardware.pq@2.8",
-                "vendor.mediatek.hardware.pq@2.9",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.15",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.15.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.10",
-                "vendor.mediatek.hardware.pq@2.11",
-                "vendor.mediatek.hardware.pq@2.12",
-                "vendor.mediatek.hardware.pq@2.13",
-                "vendor.mediatek.hardware.pq@2.14",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "vendor.mediatek.hardware.pq@2.8",
-                "vendor.mediatek.hardware.pq@2.9",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.2",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.2.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.3",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.3.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.4",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.4.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.5",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.5.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.6",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.6.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.7",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.7.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.8",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.8.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.9",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.9.so",
-            ],
-            shared_libs: [
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "vendor.mediatek.hardware.pq@2.8",
                 "libhidlbase",
                 "liblog",
                 "libutils",
@@ -27759,35 +26451,6 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "android.hardware.graphics.allocator@4.0-service-mediatek.mt6789",
-    owner: "realme",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/mt6789/android.hardware.graphics.allocator@4.0-service-mediatek.mt6789",
-            ],
-            shared_libs: [
-                "android.hardware.graphics.allocator@4.0",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw/mt6789",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
     name: "camerahalserver",
     owner: "realme",
     target: {
@@ -27944,70 +26607,6 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "vendor.mediatek.hardware.mmagent@1.1-service",
-    owner: "realme",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/vendor.mediatek.hardware.mmagent@1.1-service",
-            ],
-            shared_libs: [
-                "libmmagent",
-                "libbase",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libgralloc_extra",
-                "vendor.mediatek.hardware.mmagent@1.0",
-                "vendor.mediatek.hardware.mmagent@1.1",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "vendor.mediatek.hardware.mms@1.6-service",
-    owner: "realme",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "libhidltransport",
-                "liblog",
-                "libutils",
-                "libhardware",
-                "vendor.mediatek.hardware.mms@1.6",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
     name: "vendor.mediatek.hardware.nvram@1.1-service",
     owner: "realme",
     target: {
@@ -28025,37 +26624,6 @@ cc_prebuilt_binary {
                 "libnvram",
                 "liblog",
                 "vendor.mediatek.hardware.nvram@1.1",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "vendor.mediatek.hardware.pq@2.2-service",
-    owner: "realme",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "liblog",
-                "libutils-v32",
-                "libhardware",
-                "vendor.mediatek.hardware.pq@2.15",
                 "libc++",
                 "libc",
                 "libm",
@@ -28282,37 +26850,6 @@ cc_prebuilt_binary {
         },
     },
     compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "mt6789",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "v3avpud.mt6789",
-    owner: "realme",
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/bin/mt6789/v3avpud.mt6789",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libvpudv3a_vcodec",
-                "libvcodec_utility_v3a",
-                "liblog",
-                "libion",
-                "libaedv",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "32",
     strip: {
         none: true,
     },
@@ -28778,13 +27315,6 @@ install_symlink {
 }
 
 install_symlink {
-    name: "vendor_bin_v3avpud",
-    soc_specific: true,
-    installed_location: "bin/v3avpud",
-    symlink_target: "/vendor/bin/mt6789/v3avpud.mt6789",
-}
-
-install_symlink {
     name: "vendor_lib_arm_graphics-V1-ndk_platform_so",
     soc_specific: true,
     installed_location: "lib/arm.graphics-V1-ndk_platform.so",
@@ -28806,31 +27336,10 @@ install_symlink {
 }
 
 install_symlink {
-    name: "vendor_lib_libvcodec_utility_v3a_so",
-    soc_specific: true,
-    installed_location: "lib/libvcodec_utility_v3a.so",
-    symlink_target: "/vendor/lib/mt6789/libvcodec_utility_v3a.so",
-}
-
-install_symlink {
     name: "vendor_lib_libvcodecdrv_so",
     soc_specific: true,
     installed_location: "lib/libvcodecdrv.so",
     symlink_target: "/vendor/lib/mt6789/libvcodecdrv.so",
-}
-
-install_symlink {
-    name: "vendor_lib_libvcodecdrv_v3a_so",
-    soc_specific: true,
-    installed_location: "lib/libvcodecdrv_v3a.so",
-    symlink_target: "/vendor/lib/mt6789/libvcodecdrv_v3a.so",
-}
-
-install_symlink {
-    name: "vendor_lib_libvpudv3a_vcodec_so",
-    soc_specific: true,
-    installed_location: "lib/libvpudv3a_vcodec.so",
-    symlink_target: "/vendor/lib/mt6789/libvpudv3a_vcodec.so",
 }
 
 install_symlink {
@@ -28873,27 +27382,6 @@ install_symlink {
     soc_specific: true,
     installed_location: "lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so",
     symlink_target: "/vendor/lib64/hw/mt6789/android.hardware.camera.provider@2.6-impl-mediatek.so",
-}
-
-install_symlink {
-    name: "vendor_lib64_hw_android_hardware_graphics_allocator@4_0-impl-mediatek_so",
-    soc_specific: true,
-    installed_location: "lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so",
-    symlink_target: "/vendor/lib64/hw/mt6789/android.hardware.graphics.allocator@4.0-impl-mediatek.so",
-}
-
-install_symlink {
-    name: "vendor_lib64_hw_android_hardware_graphics_mapper@4_0-impl-mediatek_so",
-    soc_specific: true,
-    installed_location: "lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so",
-    symlink_target: "/vendor/lib64/hw/mt6789/android.hardware.graphics.mapper@4.0-impl-mediatek.so",
-}
-
-install_symlink {
-    name: "vendor_lib64_hw_gralloc_common_so",
-    soc_specific: true,
-    installed_location: "lib64/hw/gralloc.common.so",
-    symlink_target: "/vendor/lib64/hw/mt6789/gralloc.common.so",
 }
 
 install_symlink {
@@ -29664,13 +28152,6 @@ install_symlink {
     soc_specific: true,
     installed_location: "lib64/libaal_cust_func.so",
     symlink_target: "/vendor/lib64/mt6789/libaal_cust_func.so",
-}
-
-install_symlink {
-    name: "vendor_lib64_libaalservice_so",
-    soc_specific: true,
-    installed_location: "lib64/libaalservice.so",
-    symlink_target: "/vendor/lib64/mt6789/libaalservice.so",
 }
 
 install_symlink {
@@ -30710,13 +29191,6 @@ install_symlink {
 }
 
 install_symlink {
-    name: "vendor_lib64_libpq_prot_so",
-    soc_specific: true,
-    installed_location: "lib64/libpq_prot.so",
-    symlink_target: "/vendor/lib64/mt6789/libpq_prot.so",
-}
-
-install_symlink {
     name: "vendor_lib64_libpqparamparser_so",
     soc_specific: true,
     installed_location: "lib64/libpqparamparser.so",
@@ -30891,110 +29365,13 @@ install_symlink {
     symlink_target: "/vendor/lib64/mtkcam/mt6789/libmtkcam_streaminfo_plugin-p1stt.so",
 }
 
-// --- Mali r38p1 upgrade (ported from MillenniumOSS android_device_tecno_mt6789-common) ---
-
-cc_prebuilt_library_shared {
-    name: "arm.graphics-V3-ndk",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/mt6789/arm.graphics-V3-ndk.so",
-            ],
-            shared_libs: [
-                "libbinder_ndk",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    relative_install_path: "mt6789",
-    prefer: true,
-    soc_specific: true,
-}
+// Mali and gralloc configuration
 
 install_symlink {
     name: "vendor_lib64_arm_graphics-V3-ndk_so",
     soc_specific: true,
     installed_location: "lib64/arm.graphics-V3-ndk.so",
     symlink_target: "/vendor/lib64/mt6789/arm.graphics-V3-ndk.so",
-}
-
-cc_prebuilt_library_shared {
-    name: "libarm_egl_properties_sysprop",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libarm_egl_properties_sysprop.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libarm_gralloc_properties_sysprop",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libarm_gralloc_properties_sysprop.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "liblibarm_mali_config_sysprops",
-    owner: "realme",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/liblibarm_mali_config_sysprops.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    prefer: true,
-    soc_specific: true,
 }
 
 prebuilt_etc_xml {
@@ -31049,3 +29426,1469 @@ prebuilt_etc {
     filename_from_src: true,
     soc_specific: true,
 }
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.graphics.allocator-V2-mediatek",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/hw/mt6789/android.hardware.graphics.allocator-V2-mediatek.so",
+            ],
+            shared_libs: [
+                "arm.graphics-V5-ndk",
+                "libhidlbase",
+                "libgralloctypes",
+                "libdrm",
+                "libutils",
+                "libcutils",
+                "libgralloc_extra",
+                "libgralloc_metadata",
+                "libgralloctypes_mtk",
+                "libged",
+                "libgpud",
+                "libdmabufheap",
+                "libnativewindow",
+                "libhardware",
+                "libutilscallstack",
+                "vendor.mediatek.hardware.graphics-V1-ndk",
+                "libmtk_mali_user",
+                "android.hardware.graphics.common@1.2",
+                "liblog",
+                "libbase",
+                "android.hardware.graphics.allocator-V2-ndk",
+                "android.hardware.graphics.mapper@4.0",
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "hw/mt6789",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+install_symlink {
+    name: "vendor_lib64_hw_android_hardware_graphics_allocator-V2-mediatek_so",
+    soc_specific: true,
+    installed_location: "lib64/hw/android.hardware.graphics.allocator-V2-mediatek.so",
+    symlink_target: "/vendor/lib64/hw/mt6789/android.hardware.graphics.allocator-V2-mediatek.so",
+}
+cc_prebuilt_library_shared {
+    name: "mapper.mediatek",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/hw/mt6789/mapper.mediatek.so",
+            ],
+            shared_libs: [
+                "arm.graphics-V5-ndk",
+                "libhidlbase",
+                "libdrm",
+                "android.hardware.graphics.mapper@4.0",
+                "libgralloctypes",
+                "libutils",
+                "libsync",
+                "libcutils",
+                "libgralloc_extra",
+                "libgralloc_metadata",
+                "libgralloctypes_mtk",
+                "libged",
+                "libgpud",
+                "libdmabufheap",
+                "libnativewindow",
+                "libhardware",
+                "libutilscallstack",
+                "vendor.mediatek.hardware.graphics-V1-ndk",
+                "libmtk_mali_user",
+                "android.hardware.graphics.common@1.2",
+                "liblog",
+                "libbase",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "hw/mt6789",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+install_symlink {
+    name: "vendor_lib64_hw_mapper_mediatek_so",
+    soc_specific: true,
+    installed_location: "lib64/hw/mapper.mediatek.so",
+    symlink_target: "/vendor/lib64/hw/mt6789/mapper.mediatek.so",
+}
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq_aidl-impl",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/hw/mt6789/vendor.mediatek.hardware.pq_aidl-impl.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libhwbinder",
+                "libhardware",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libpq_sec",
+                "libtinyxml2",
+                "vendor.mediatek.hardware.pq_aidl-V7-ndk",
+                "libcomposer_ext",
+                "libui",
+                "libgralloc_extra",
+                "libbinder_ndk",
+                "libbinder",
+                "libdrm",
+                "libmml",
+                "libpqframework",
+                "libsync",
+                "vendor.mediatek.hardware.mmagent-V1-ndk",
+                "libdmabufheap",
+                "libaiselector",
+                "libpqsharememory",
+                "libpqtuning",
+                "libpqxmlparser",
+                "libgz_uree",
+                "libaal_sec",
+                "android.frameworks.sensorservice-V1-ndk",
+                "libsensorndkbridge",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "hw/mt6789",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+install_symlink {
+    name: "vendor_lib64_hw_vendor_mediatek_hardware_pq_aidl-impl_so",
+    soc_specific: true,
+    installed_location: "lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so",
+    symlink_target: "/vendor/lib64/hw/mt6789/vendor.mediatek.hardware.pq_aidl-impl.so",
+}
+cc_prebuilt_library_shared {
+    name: "arm.graphics-V5-ndk",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/arm.graphics-V5-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+install_symlink {
+    name: "vendor_lib64_arm_graphics-V5-ndk_so",
+    soc_specific: true,
+    installed_location: "lib64/arm.graphics-V5-ndk.so",
+    symlink_target: "/vendor/lib64/mt6789/arm.graphics-V5-ndk.so",
+}
+cc_prebuilt_library_shared {
+    name: "libmtk_mali_user",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libmtk_mali_user.so",
+            ],
+            shared_libs: [
+                "libgralloc_extra",
+                "libutils",
+                "libutilscallstack",
+                "libcutils",
+                "liblog",
+                "libged",
+                "android.hardware.graphics.common@1.2",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+install_symlink {
+    name: "vendor_lib64_libmtk_mali_user_so",
+    soc_specific: true,
+    installed_location: "lib64/libmtk_mali_user.so",
+    symlink_target: "/vendor/lib64/mt6789/libmtk_mali_user.so",
+}
+cc_prebuilt_library_shared {
+    name: "libpq_sec",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libpq_sec.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+install_symlink {
+    name: "vendor_lib64_libpq_sec_so",
+    soc_specific: true,
+    installed_location: "lib64/libpq_sec.so",
+    symlink_target: "/vendor/lib64/mt6789/libpq_sec.so",
+}
+cc_prebuilt_library_shared {
+    name: "libvcodec_utility_v3a",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libvcodec_utility_v3a.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libbwc",
+                "liblog",
+                "libion",
+                "libion_mtk",
+                "libmtk_drvb",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+install_symlink {
+    name: "vendor_lib64_libvcodec_utility_v3a_so",
+    soc_specific: true,
+    installed_location: "lib64/libvcodec_utility_v3a.so",
+    symlink_target: "/vendor/lib64/mt6789/libvcodec_utility_v3a.so",
+}
+cc_prebuilt_library_shared {
+    name: "libvcodecdrv_v3a",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libvcodecdrv_v3a.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libvcodec_utility_v3a",
+                "libmtk_drvb",
+                "libion",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+install_symlink {
+    name: "vendor_lib64_libvcodecdrv_v3a_so",
+    soc_specific: true,
+    installed_location: "lib64/libvcodecdrv_v3a.so",
+    symlink_target: "/vendor/lib64/mt6789/libvcodecdrv_v3a.so",
+}
+cc_prebuilt_library_shared {
+    name: "libvpudv3a_vcodec",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libvpudv3a_vcodec.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libvcodecdrv_v3a",
+                "libvcodec_utility_v3a",
+                "liblog",
+                "libion",
+                "libion_mtk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+install_symlink {
+    name: "vendor_lib64_libvpudv3a_vcodec_so",
+    soc_specific: true,
+    installed_location: "lib64/libvpudv3a_vcodec.so",
+    symlink_target: "/vendor/lib64/mt6789/libvpudv3a_vcodec.so",
+}
+cc_prebuilt_library_shared {
+    name: "libaal_sec",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libaal_sec.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libcodec2_fsr",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_fsr.so",
+            ],
+            shared_libs: [
+                "libEGL",
+                "libGLESv2",
+                "libgralloctypes",
+                "libhidlbase",
+                "android.hardware.graphics.allocator@2.0",
+                "android.hardware.graphics.allocator@3.0",
+                "android.hardware.graphics.allocator@4.0",
+                "android.hardware.graphics.allocator-V2-ndk",
+                "android.hardware.graphics.common@1.2",
+                "android.hardware.graphics.mapper@2.0",
+                "android.hardware.graphics.mapper@2.1",
+                "android.hardware.graphics.mapper@3.0",
+                "android.hardware.graphics.mapper@4.0",
+                "libbase",
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libui",
+                "libsync",
+                "libgralloc_extra",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libcodec2_vpp_AIMEMC_plugin",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_vpp_AIMEMC_plugin.so",
+            ],
+            shared_libs: [
+                "libcodec2",
+                "libcodec2_soft_common",
+                "libcodec2_vndk",
+                "libgralloc_extra",
+                "libnativewindow",
+                "libsfplugin_ccodec_utils",
+                "libstagefright_foundation",
+                "libui",
+                "libEGL",
+                "libGLESv2",
+                "android.hardware.graphics.allocator-V2-ndk",
+                "android.hardware.graphics.allocator@2.0",
+                "android.hardware.graphics.allocator@3.0",
+                "android.hardware.graphics.allocator@4.0",
+                "android.hardware.graphics.common@1.2",
+                "android.hardware.graphics.mapper@2.0",
+                "android.hardware.graphics.mapper@2.1",
+                "android.hardware.graphics.mapper@3.0",
+                "android.hardware.graphics.mapper@4.0",
+                "libgralloctypes",
+                "libhidlbase",
+                "libbase",
+                "libcutils",
+                "liblog",
+                "libutils",
+                "libhardware",
+                "libsync",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libcodec2_vpp_AISR_plugin",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_vpp_AISR_plugin.so",
+            ],
+            shared_libs: [
+                "libcodec2",
+                "libcodec2_soft_common",
+                "libcodec2_vndk",
+                "libcutils",
+                "libgralloc_extra",
+                "libnativewindow",
+                "libsfplugin_ccodec_utils",
+                "libstagefright_foundation",
+                "libui",
+                "libEGL",
+                "libGLESv2",
+                "android.hardware.graphics.allocator-V2-ndk",
+                "android.hardware.graphics.allocator@2.0",
+                "android.hardware.graphics.allocator@3.0",
+                "android.hardware.graphics.allocator@4.0",
+                "android.hardware.graphics.common@1.2",
+                "android.hardware.graphics.mapper@2.0",
+                "android.hardware.graphics.mapper@2.1",
+                "android.hardware.graphics.mapper@3.0",
+                "android.hardware.graphics.mapper@4.0",
+                "libgralloctypes",
+                "libhidlbase",
+                "libbase",
+                "libhardware",
+                "liblog",
+                "libsync",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libcodec2_vpp_dv_plugin",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_vpp_dv_plugin.so",
+            ],
+            shared_libs: [
+                "libcodec2_soft_common",
+                "libsfplugin_ccodec_utils",
+                "libstagefright_foundation",
+                "libcodec2",
+                "libcodec2_vndk",
+                "libgralloc_extra",
+                "libdmabufheap",
+                "liblog",
+                "libbase",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libcodec2_vpp_fa_plugin",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_vpp_fa_plugin.so",
+            ],
+            shared_libs: [
+                "libcodec2_soft_common",
+                "libsfplugin_ccodec_utils",
+                "libstagefright_foundation",
+                "libcodec2",
+                "libcodec2_vndk",
+                "libgralloc_extra",
+                "libdmabufheap",
+                "liblog",
+                "libbase",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libcodec2_vpp_ft_plugin",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_vpp_ft_plugin.so",
+            ],
+            shared_libs: [
+                "libion",
+                "libcodec2_soft_common",
+                "libsfplugin_ccodec_utils",
+                "libstagefright_foundation",
+                "libcodec2",
+                "libcodec2_vndk",
+                "libgralloc_extra",
+                "liblog",
+                "libbase",
+                "libutils",
+                "libcutils",
+                "libdmabufheap",
+                "libion_mtk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libcodec2_vpp_mi_plugin",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_vpp_mi_plugin.so",
+            ],
+            shared_libs: [
+                "libcodec2_soft_common",
+                "libsfplugin_ccodec_utils",
+                "libstagefright_foundation",
+                "libcodec2",
+                "libcodec2_vndk",
+                "libgralloc_extra",
+                "libdmabufheap",
+                "liblog",
+                "libbase",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libcodec2_vpp_roi_plugin",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_vpp_roi_plugin.so",
+            ],
+            shared_libs: [
+                "libcodec2_soft_common",
+                "libsfplugin_ccodec_utils",
+                "libstagefright_foundation",
+                "libcodec2",
+                "libcodec2_vndk",
+                "libgralloc_extra",
+                "libdmabufheap",
+                "liblog",
+                "libbase",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libformatter_mtk",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libformatter_mtk.so",
+            ],
+            shared_libs: [
+                "libion_mtk",
+                "libdmabufheap",
+                "libutils",
+                "libion",
+                "libcutils",
+                "liblog",
+                "libsync",
+                "libutilscallstack",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libion_ulit",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libion_ulit.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "liblog",
+                "libladder",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libmtkgpuserv",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libmtkgpuserv.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libcrypto",
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libbinder",
+                "libbinder_ndk",
+                "libhardware",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libpqhdrmetaparser",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libpqhdrmetaparser.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libmml",
+                "libsdrparser",
+                "libgralloc_extra",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libpqsharememory",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libpqsharememory.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libhardware",
+                "libgralloc_extra",
+                "libbinder_ndk",
+                "vendor.mediatek.hardware.pq_aidl-V7-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libpqtuning",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libpqtuning.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "liblog",
+                "libpqsharememory",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libpqxmlflagparser",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libpqxmlflagparser.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libtinyxml2",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libpqxmlparser",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libpqxmlparser.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libtinyxml2",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libsdrparser",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsdrparser.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libmml",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "libsilkybrightnesscore",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsilkybrightnesscore.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libhardware",
+                "libhardware_legacy",
+                "libtinyxml2",
+                "libpqxmlparser",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.composer_ext-V1-ndk",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.composer_ext-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.graphics-V1-ndk",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.graphics-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.mmagent-V1-ndk",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.mmagent-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.mmlpq-V3-ndk",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.mmlpq-V3-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.mms-V1-ndk",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.mms-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq_aidl-V7-ndk",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_binary {
+    name: "android.hardware.graphics.composer@3.4-service",
+    owner: "realme",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/android.hardware.graphics.composer@3.4-service",
+            ],
+            shared_libs: [
+                "libbase",
+                "libbinder_ndk",
+                "libcutils",
+                "libhardware",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "android.hardware.graphics.composer3-V4-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_binary {
+    name: "android.hardware.graphics.allocator-V2-service-mediatek.mt6789",
+    owner: "realme",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/mt6789/android.hardware.graphics.allocator-V2-service-mediatek.mt6789",
+            ],
+            shared_libs: [
+                "libgralloc_extra",
+                "libgralloc_metadata",
+                "libgralloctypes_mtk",
+                "libged",
+                "libgpud",
+                "libdmabufheap",
+                "libnativewindow",
+                "libhardware",
+                "libutilscallstack",
+                "vendor.mediatek.hardware.graphics-V1-ndk",
+                "libmtk_mali_user",
+                "android.hardware.graphics.common@1.2",
+                "libbase",
+                "liblog",
+                "libutils",
+                "libbinder_ndk",
+                "android.hardware.graphics.allocator-V2-ndk",
+                "android.hardware.graphics.allocator-V2-mediatek",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    relative_install_path: "hw/mt6789",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_binary {
+    name: "vendor.mediatek.hardware.gpuserv-service",
+    owner: "realme",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/vendor.mediatek.hardware.gpuserv-service",
+            ],
+            shared_libs: [
+                "libbase",
+                "libutils",
+                "liblog",
+                "libbinder",
+                "libbinder_ndk",
+                "libhardware",
+                "libmtkgpuserv",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_binary {
+    name: "vendor.mediatek.hardware.mmagent-service",
+    owner: "realme",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/vendor.mediatek.hardware.mmagent-service",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libmmagent",
+                "libbase",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libgralloc_extra",
+                "vendor.mediatek.hardware.mmagent-V1-ndk",
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_binary {
+    name: "vendor.mediatek.hardware.mms-service",
+    owner: "realme",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/vendor.mediatek.hardware.mms-service",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libhardware",
+                "libbase",
+                "liblog",
+                "libion",
+                "libion_mtk",
+                "libdpframework",
+                "libsync",
+                "libutils",
+                "libgralloc_extra",
+                "vendor.mediatek.hardware.mms-V1-ndk",
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_binary {
+    name: "vendor.mediatek.hardware.pq_aidl-service",
+    owner: "realme",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/vendor.mediatek.hardware.pq_aidl-service",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.pq_aidl-impl",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_binary {
+    name: "android.hardware.media.c2-mediatek-64b",
+    owner: "realme",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/android.hardware.media.c2-mediatek-64b",
+            ],
+            shared_libs: [
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "libbase",
+                "liblog",
+                "libcodec2",
+                "libcodec2_hal_common",
+                "libcodec2_vndk",
+                "libutils",
+                "libcodec2_aidl",
+                "libcutils",
+                "libavservices_minijail",
+                "libbinder",
+                "libbinder_ndk",
+                "libcodec2_mtk_c2store",
+                "libcodec2_mtk_vdec",
+                "libcodec2_mtk_venc",
+                "android.hardware.media.c2-V1-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+cc_prebuilt_binary {
+    name: "v3avpud-64b.mt6789",
+    owner: "realme",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/mt6789/v3avpud-64b.mt6789",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libvpudv3a_vcodec",
+                "libvcodec_utility_v3a",
+                "liblog",
+                "libion",
+                "libaedv",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+install_symlink {
+    name: "vendor_bin_hw_android_hardware_graphics_allocator-V2-service-mediatek",
+    soc_specific: true,
+    installed_location: "bin/hw/android.hardware.graphics.allocator-V2-service-mediatek",
+    symlink_target: "/vendor/bin/hw/mt6789/android.hardware.graphics.allocator-V2-service-mediatek.mt6789",
+}
+install_symlink {
+    name: "vendor_bin_hw_android_hardware_graphics_allocator-V2-service-mediatek_mt6789",
+    soc_specific: true,
+    installed_location: "bin/hw/android.hardware.graphics.allocator-V2-service-mediatek.mt6789",
+    symlink_target: "/vendor/bin/hw/mt6789/android.hardware.graphics.allocator-V2-service-mediatek.mt6789",
+}
+install_symlink {
+    name: "vendor_bin_v3avpud-64b",
+    soc_specific: true,
+    installed_location: "bin/v3avpud-64b",
+    symlink_target: "/vendor/bin/mt6789/v3avpud-64b.mt6789",
+}
+prebuilt_etc_xml {
+    name: "manifest_allocator.xml",
+    owner: "realme",
+    src: "proprietary/vendor/etc/vintf/manifest/manifest_allocator.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+prebuilt_etc_xml {
+    name: "manifest_media_c2_default.xml",
+    owner: "realme",
+    src: "proprietary/vendor/etc/vintf/manifest/manifest_media_c2_default.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+prebuilt_etc_xml {
+    name: "mapper.mediatek.xml",
+    owner: "realme",
+    src: "proprietary/vendor/etc/vintf/manifest/mapper.mediatek.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+

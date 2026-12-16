@@ -304,7 +304,6 @@ PRODUCT_COPY_FILES += \
     vendor/realme/doki/proprietary/vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Verizon_Wireless.xml:$(TARGET_COPY_OUT_VENDOR)/etc/gnss/carrier/agps_profiles_conf2_carrier_Verizon_Wireless.xml \
     vendor/realme/doki/proprietary/vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.drm@1.4-service.widevine.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/android.hardware.gnss-service.mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.gnss-service.mediatek.rc \
-    vendor/realme/doki/proprietary/vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/android.hardware.security.keymint-service.trustonic.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.security.keymint-service.trustonic.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/camerahalserver.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/camerahalserver.rc \
@@ -336,12 +335,8 @@ PRODUCT_COPY_FILES += \
     vendor/realme/doki/proprietary/vendor/etc/init/nvram_daemon.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/nvram_daemon.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/tetheroffloadservice.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/tetheroffloadservice.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/trustonic.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/trustonic.rc \
-    vendor/realme/doki/proprietary/vendor/etc/init/v3avpud.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/v3avpud.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc \
-    vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.mmagent@1.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.mmagent@1.1-service.rc \
-    vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc \
-    vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc \
     vendor/realme/doki/proprietary/vendor/etc/init/volte_clientapi_ua.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/volte_clientapi_ua.rc \
     vendor/realme/doki/proprietary/vendor/etc/nnapi_powerhal.json:$(TARGET_COPY_OUT_VENDOR)/etc/nnapi_powerhal.json \
     vendor/realme/doki/proprietary/vendor/etc/slp_conf:$(TARGET_COPY_OUT_VENDOR)/etc/slp_conf \
@@ -430,7 +425,6 @@ PRODUCT_PACKAGES += \
     HEVCSecureVdecCA \
     VP9SecureVdecCA \
     libGLES_mali \
-    gralloc.common \
     vulkan.mali \
     vendor.mediatek.hardware.videotelephony@1.0-impl \
     libAVCSecureVencCA \
@@ -453,19 +447,9 @@ PRODUCT_PACKAGES += \
     libvcodecdrv_header_stub \
     libverno \
     libwo \
-    arm.graphics-V1-ndk_platform \
     libaiselector \
     libdpframework \
     libmtk_drvb \
-    libpq_prot \
-    vendor.mediatek.hardware.mmagent@1.0 \
-    vendor.mediatek.hardware.mms@1.0 \
-    vendor.mediatek.hardware.mms@1.1 \
-    vendor.mediatek.hardware.mms@1.2 \
-    vendor.mediatek.hardware.mms@1.3 \
-    vendor.mediatek.hardware.mms@1.4 \
-    vendor.mediatek.hardware.mms@1.5 \
-    vendor.mediatek.hardware.pq@2.0 \
     vendor.mediatek.hardware.videotelephony@1.0_vendor \
     libHEVCdec_sa.ca7.android \
     libh264dec_customize \
@@ -484,10 +468,7 @@ PRODUCT_PACKAGES += \
     libvp8enc_sa.ca7 \
     libvp9dec_sa.ca7 \
     libvcodec_utility \
-    libvcodec_utility_v3a \
     libvcodecdrv \
-    libvcodecdrv_v3a \
-    libvpudv3a_vcodec \
     vendor.mediatek.hardware.rcs@2.0 \
     APUWareApusysServer \
     APUWareHmpServer \
@@ -502,19 +483,15 @@ PRODUCT_PACKAGES += \
     libMcGatekeeper \
     libSoftGatekeeper \
     android.hardware.camera.provider@2.6-impl-mediatek \
-    android.hardware.graphics.allocator@4.0-impl-mediatek \
-    android.hardware.graphics.mapper@4.0-impl-mediatek \
     vendor.mediatek.hardware.camera.atms@1.0-impl \
     vendor.mediatek.hardware.camera.bgservice@1.1-impl \
     vendor.mediatek.hardware.camera.ccap@1.0-impl \
     vendor.mediatek.hardware.camera.isphal@1.0-impl \
     vendor.mediatek.hardware.camera.isphal@1.1-impl \
     vendor.mediatek.hardware.camera.lomoeffect@1.0-impl \
-    vendor.mediatek.hardware.pq@2.15-impl \
     sensors.mediatek.V2.0 \
     sound_trigger.primary.mt6789 \
     vendor.mediatek.hardware.keymaster_attestation@1.1-impl \
-    vendor.mediatek.hardware.mms@1.6-impl \
     vendor.mediatek.hardware.nvram@1.1-impl \
     vendor.oplus.hardware.cameraextension-V1-service-impl \
     vendor.oplus.hardware.sendextcamcmd-V1-service-impl \
@@ -776,7 +753,6 @@ PRODUCT_PACKAGES += \
     lib_rectify \
     lib_speech_enh \
     libaal_cust \
-    libaal_mtk \
     libalsautils-v32 \
     libapu_mdw \
     libapu_mdw_batch \
@@ -841,7 +817,6 @@ PRODUCT_PACKAGES += \
     libfgauge_gm30 \
     libfile_op \
     libforkexecwrap \
-    libformatter_mtk \
     libgwsd-ril \
     libgwsdv2-ril \
     libgwsdv3-ril \
@@ -1053,7 +1028,6 @@ PRODUCT_PACKAGES += \
     libaaa_ltm \
     libaaa_ltmx \
     libaal_cust_func \
-    libaalservice \
     libacdk \
     libaiawb_moon \
     libaiawb_p1ggm \
@@ -1245,8 +1219,6 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.composer_ext@1.0 \
     vendor.mediatek.hardware.keymaster_attestation@1.0 \
     vendor.mediatek.hardware.keymaster_attestation@1.1 \
-    vendor.mediatek.hardware.mmagent@1.1 \
-    vendor.mediatek.hardware.mms@1.6 \
     vendor.mediatek.hardware.neuropilot.agent@1.0 \
     vendor.mediatek.hardware.neuropilot.agent@1.1 \
     vendor.mediatek.hardware.neuropilot.agent@1.2 \
@@ -1254,21 +1226,6 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.nvram@1.1 \
     vendor.mediatek.hardware.power@1.1 \
     vendor.mediatek.hardware.power@2.0 \
-    vendor.mediatek.hardware.pq@2.1 \
-    vendor.mediatek.hardware.pq@2.10 \
-    vendor.mediatek.hardware.pq@2.11 \
-    vendor.mediatek.hardware.pq@2.12 \
-    vendor.mediatek.hardware.pq@2.13 \
-    vendor.mediatek.hardware.pq@2.14 \
-    vendor.mediatek.hardware.pq@2.15 \
-    vendor.mediatek.hardware.pq@2.2 \
-    vendor.mediatek.hardware.pq@2.3 \
-    vendor.mediatek.hardware.pq@2.4 \
-    vendor.mediatek.hardware.pq@2.5 \
-    vendor.mediatek.hardware.pq@2.6 \
-    vendor.mediatek.hardware.pq@2.7 \
-    vendor.mediatek.hardware.pq@2.8 \
-    vendor.mediatek.hardware.pq@2.9 \
     vendor.oplus.hardware.appradioaidl-V1-ndk_platform \
     vendor.oplus.hardware.cameraextension-V1-ndk_platform \
     vendor.oplus.hardware.cammidasservice-V1-ndk_platform \
@@ -1369,15 +1326,11 @@ PRODUCT_PACKAGES += \
     android.hardware.gnss-service.mediatek \
     android.hardware.neuralnetworks-shim-service-mtk \
     android.hardware.security.keymint-service.trustonic \
-    android.hardware.graphics.allocator@4.0-service-mediatek.mt6789 \
     camerahalserver \
     mtkfusionrild \
     tetheroffloadservice \
     vendor.mediatek.hardware.keymaster_attestation@1.1-service \
-    vendor.mediatek.hardware.mmagent@1.1-service \
-    vendor.mediatek.hardware.mms@1.6-service \
     vendor.mediatek.hardware.nvram@1.1-service \
-    vendor.mediatek.hardware.pq@2.2-service \
     vtservice_hidl \
     ipsec_mon \
     lbs_hidl_service \
@@ -1385,7 +1338,6 @@ PRODUCT_PACKAGES += \
     mnld \
     dumpfaultd.mt6789 \
     jpegtool \
-    v3avpud.mt6789 \
     mtk_agpsd \
     netdagent \
     nvram_daemon \
@@ -1406,23 +1358,16 @@ PRODUCT_PACKAGES += \
     vendor_bin_hw_camerahalserver \
     vendor_bin_dumpfaultd_mt6789 \
     vendor_bin_jpegtool \
-    vendor_bin_v3avpud \
     vendor_lib_arm_graphics-V1-ndk_platform_so \
     vendor_lib_libmtk_drvb_so \
     vendor_lib_libvcodec_utility_so \
-    vendor_lib_libvcodec_utility_v3a_so \
     vendor_lib_libvcodecdrv_so \
-    vendor_lib_libvcodecdrv_v3a_so \
-    vendor_lib_libvpudv3a_vcodec_so \
     vendor_lib64_egl_libGLES_mali_so \
     vendor_lib64_hw_audio_primary_mt6789_so \
     vendor_lib64_hw_kmsetkey_default_so \
     vendor_lib64_hw_gatekeeper_trustonic_so \
     vendor_lib64_hw_gatekeeper_default_so \
     vendor_lib64_hw_android_hardware_camera_provider@2_6-impl-mediatek_so \
-    vendor_lib64_hw_android_hardware_graphics_allocator@4_0-impl-mediatek_so \
-    vendor_lib64_hw_android_hardware_graphics_mapper@4_0-impl-mediatek_so \
-    vendor_lib64_hw_gralloc_common_so \
     vendor_lib64_hw_vendor_mediatek_hardware_camera_atms@1_0-impl_so \
     vendor_lib64_hw_vendor_mediatek_hardware_camera_bgservice@1_1-impl_so \
     vendor_lib64_hw_vendor_mediatek_hardware_camera_ccap@1_0-impl_so \
@@ -1533,7 +1478,6 @@ PRODUCT_PACKAGES += \
     vendor_lib64_libaaa_ltm_so \
     vendor_lib64_libaaa_ltmx_so \
     vendor_lib64_libaal_cust_func_so \
-    vendor_lib64_libaalservice_so \
     vendor_lib64_libacdk_so \
     vendor_lib64_libaiawb_moon_so \
     vendor_lib64_libaiawb_p1ggm_so \
@@ -1682,7 +1626,6 @@ PRODUCT_PACKAGES += \
     vendor_lib64_libneuron_runtime_5_so \
     vendor_lib64_libnir_neon_driver_so \
     vendor_lib64_libpq_cust_base_so \
-    vendor_lib64_libpq_prot_so \
     vendor_lib64_libpqparamparser_so \
     vendor_lib64_libstereoinfoaccessor_vsdof_so \
     vendor_lib64_libvainr_model_so \
@@ -1711,10 +1654,6 @@ PRODUCT_PACKAGES += \
 
 # Mali r38p1 upgrade
 PRODUCT_PACKAGES += \
-    arm.graphics-V3-ndk \
-    libarm_egl_properties_sysprop \
-    libarm_gralloc_properties_sysprop \
-    liblibarm_mali_config_sysprops \
     gralloc.cam.xml \
     gralloc.dpu.xml \
     gralloc.dpu_aeu.xml \
@@ -1722,3 +1661,78 @@ PRODUCT_PACKAGES += \
     gralloc.vpu.xml \
     mali_platform.config \
     vendor_lib64_arm_graphics-V3-ndk_so
+
+# A175F AIDL Graphics, Mali r54p1, PQ AIDL, and 64-bit Codec2 configs & init scripts
+PRODUCT_COPY_FILES += \
+    vendor/realme/doki/proprietary/vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc \
+    vendor/realme/doki/proprietary/vendor/etc/init/android.hardware.graphics.composer@3.4-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.composer@3.4-service.rc \
+    vendor/realme/doki/proprietary/vendor/etc/init/android.hardware.media.c2-mediatek-64b.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.media.c2-mediatek-64b.rc \
+    vendor/realme/doki/proprietary/vendor/etc/init/gpuserv-default.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/gpuserv-default.rc \
+    vendor/realme/doki/proprietary/vendor/etc/init/v3avpud-64b.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/v3avpud-64b.rc \
+    vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.mmagent-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.mmagent-service.rc \
+    vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.mms-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.mms-service.rc \
+    vendor/realme/doki/proprietary/vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc \
+    vendor/realme/doki/proprietary/vendor/etc/cust_pq.xml:$(TARGET_COPY_OUT_VENDOR)/etc/cust_pq.xml \
+    vendor/realme/doki/proprietary/vendor/etc/pq_flag.xml:$(TARGET_COPY_OUT_VENDOR)/etc/pq_flag.xml \
+    vendor/realme/doki/proprietary/vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy \
+    vendor/realme/doki/proprietary/vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy
+
+# A175F AIDL Graphics, Mali r54p1, PQ AIDL, and 64-bit Codec2 packages
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.allocator-V2-mediatek \
+    vendor_lib64_hw_android_hardware_graphics_allocator-V2-mediatek_so \
+    mapper.mediatek \
+    vendor_lib64_hw_mapper_mediatek_so \
+    vendor.mediatek.hardware.pq_aidl-impl \
+    vendor_lib64_hw_vendor_mediatek_hardware_pq_aidl-impl_so \
+    arm.graphics-V5-ndk \
+    vendor_lib64_arm_graphics-V5-ndk_so \
+    libmtk_mali_user \
+    vendor_lib64_libmtk_mali_user_so \
+    libpq_sec \
+    vendor_lib64_libpq_sec_so \
+    libvcodec_utility_v3a \
+    vendor_lib64_libvcodec_utility_v3a_so \
+    libvcodecdrv_v3a \
+    vendor_lib64_libvcodecdrv_v3a_so \
+    libvpudv3a_vcodec \
+    vendor_lib64_libvpudv3a_vcodec_so \
+    libaal_sec \
+    libcodec2_fsr \
+    libcodec2_vpp_AIMEMC_plugin \
+    libcodec2_vpp_AISR_plugin \
+    libcodec2_vpp_dv_plugin \
+    libcodec2_vpp_fa_plugin \
+    libcodec2_vpp_ft_plugin \
+    libcodec2_vpp_mi_plugin \
+    libcodec2_vpp_roi_plugin \
+    libformatter_mtk \
+    libion_ulit \
+    libmtkgpuserv \
+    libpqhdrmetaparser \
+    libpqsharememory \
+    libpqtuning \
+    libpqxmlflagparser \
+    libpqxmlparser \
+    libsdrparser \
+    libsilkybrightnesscore \
+    vendor.mediatek.hardware.composer_ext-V1-ndk \
+    vendor.mediatek.hardware.graphics-V1-ndk \
+    vendor.mediatek.hardware.mmagent-V1-ndk \
+    vendor.mediatek.hardware.mmlpq-V3-ndk \
+    vendor.mediatek.hardware.mms-V1-ndk \
+    vendor.mediatek.hardware.pq_aidl-V7-ndk \
+    android.hardware.graphics.composer@3.4-service \
+    android.hardware.graphics.allocator-V2-service-mediatek.mt6789 \
+    vendor.mediatek.hardware.gpuserv-service \
+    vendor.mediatek.hardware.mmagent-service \
+    vendor.mediatek.hardware.mms-service \
+    vendor.mediatek.hardware.pq_aidl-service \
+    android.hardware.media.c2-mediatek-64b \
+    v3avpud-64b.mt6789 \
+    vendor_bin_hw_android_hardware_graphics_allocator-V2-service-mediatek \
+    vendor_bin_hw_android_hardware_graphics_allocator-V2-service-mediatek_mt6789 \
+    vendor_bin_v3avpud-64b \
+    manifest_allocator.xml \
+    manifest_media_c2_default.xml \
+    mapper.mediatek.xml
