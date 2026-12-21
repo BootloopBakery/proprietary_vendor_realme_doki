@@ -2,7 +2,6 @@
     <hal format="aidl">
         <name>android.hardware.neuralnetworks</name>
         <version>4</version>
-        <fqname>IDevice/mtk-gpu_shim</fqname>
         <fqname>IDevice/mtk-neuron_shim</fqname>
     </hal>
 </manifest>
