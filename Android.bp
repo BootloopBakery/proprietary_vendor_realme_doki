@@ -13802,6 +13802,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libbase",
                 "libunwindstack",
+                "libunwindstack_shim",
                 "libc++",
                 "libc",
                 "libm",
